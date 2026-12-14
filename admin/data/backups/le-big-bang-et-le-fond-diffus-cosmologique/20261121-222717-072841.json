@@ -1,0 +1,30 @@
+{
+    "slug": "le-big-bang-et-le-fond-diffus-cosmologique",
+    "titre": "Le Big Bang et le fond diffus cosmologique",
+    "theme": "Cosmos et origines de l’univers",
+    "duree": "1 h 30 à 3 h, modulable",
+    "formats": [
+        "Présentiel",
+        "Distanciel"
+    ],
+    "public": "Grand public, jeunes, associations, établissements scolaires",
+    "publicCourt": "Tous publics",
+    "tarif": "Sur devis",
+    "niveau": "Découverte",
+    "resume": "De la découverte du fond diffus cosmologique par Penzias et Wilson aux anisotropies mesurées par COBE, WMAP et Planck : comprendre ce que le rayonnement fossile nous apprend sur l’origine et l’évolution de l’Univers.",
+    "objectifs": [
+        "Histoire de la découverte",
+        "Analyse et découvertes"
+    ],
+    "contenu": [
+        [
+            "Les parasites sur les antennes Bell",
+            "L’hypothèse du Big Bang et comment elle conduit au fond diffus"
+        ],
+        [
+            "Le mouvement de la Terre mesuré par effet Doppler",
+            "Un rayonnement très uniforme, avec des variations de 0,01 %",
+            "Vérifier les modèles cosmologiques grâce aux écarts"
+        ]
+    ]
+}

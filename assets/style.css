@@ -1,0 +1,43 @@
+[x-cloak]{display:none!important}
+:focus-visible{outline:3px solid #0B5FD8;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Conteneur plein écran : exactement la hauteur de l'écran */
+[x-data="acts"]:fullscreen,
+[x-data="acts"].pseudo-fs{
+  display:flex;flex-direction:column;
+  width:100%;max-width:none;height:100dvh;
+  padding:1rem 1.5rem;overflow:hidden;background:#F2F4F1;
+}
+[x-data="acts"].pseudo-fs{position:fixed;inset:0;z-index:100}
+
+/* On libère de la place */
+[x-data="acts"]:fullscreen .fs-hide,
+[x-data="acts"].pseudo-fs .fs-hide{display:none}
+
+/* Grille → une seule colonne qui remplit l'espace */
+[x-data="acts"]:fullscreen .acts-grid,
+[x-data="acts"].pseudo-fs .acts-grid{
+  display:flex;flex-direction:column;flex:1;min-height:0;margin-top:.5rem;
+}
+[x-data="acts"]:fullscreen article,
+[x-data="acts"].pseudo-fs article{
+  display:flex;flex-direction:column;flex:1;min-height:0;padding-top:.75rem;
+}
+[x-data="acts"]:fullscreen article > :is(h2,p),
+[x-data="acts"].pseudo-fs article > :is(h2,p){margin-top:.25rem}
+
+/* Bloc de l'expérience : prend tout l'espace restant */
+[x-data="acts"]:fullscreen article > div.mt-6:not(:last-child),
+[x-data="acts"].pseudo-fs article > div.mt-6:not(:last-child){
+  display:flex;flex-direction:column;flex:1;min-height:0;margin-top:.75rem;
+}
+/* Racine de l'expérience (le x-data inline) */
+[x-data="acts"]:fullscreen article > div.mt-6:not(:last-child) > *,
+[x-data="acts"].pseudo-fs article > div.mt-6:not(:last-child) > *{
+  flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;
+}
+/* Le SVG s'étire : le viewBox garde les proportions et centre le dessin */
+[x-data="acts"]:fullscreen article > div.mt-6:not(:last-child) > * svg,
+[x-data="acts"].pseudo-fs article > div.mt-6:not(:last-child) > * svg{
+  flex:1 1 0;min-height:140px;width:100%;height:auto;
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue des formations · Rémi RL, formation continue</title>
+  <meta name="description" content="Catalogue de formations scientifiques et techniques par thématique, durée, public et format.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚛️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tw.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="admin/data-js.php"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:bg-white focus:p-2">Aller au contenu</a>
+  <header id="site-header" x-data="{open:false}" class="border-b border-line bg-paper/90 backdrop-blur sticky top-0 z-30"></header>
+  <main id="main">
+  <div x-data="cat" class="mx-auto max-w-6xl px-5 pt-12">
+    <h1 class="font-display font-extrabold text-4xl md:text-5xl">Catalogue des formations</h1>
+    <p class="mt-3 max-w-2xl text-ink/75">Toutes les formations existent en présentiel et en distanciel. Durée et contenu s’adaptent à votre public : le tarif est établi sur devis.</p>
+
+    <div class="mt-8 grid gap-3 md:grid-cols-4 rounded-xl bg-white border border-line p-4">
+      <div><label class="text-sm font-semibold" for="q">Rechercher</label><input id="q" x-model="q" type="search" placeholder="Mot-clé" class="mt-1 w-full rounded-lg border border-line px-3 py-2"></div>
+      <div><label class="text-sm font-semibold" for="t">Thématique</label>
+        <select id="t" x-model="theme" class="mt-1 w-full rounded-lg border border-line px-3 py-2 bg-white"><option value="">Toutes</option><template x-for="t in themes"><option x-text="t"></option></template></select></div>
+      <div><label class="text-sm font-semibold" for="f">Format</label>
+        <select id="f" x-model="format" class="mt-1 w-full rounded-lg border border-line px-3 py-2 bg-white"><option value="">Tous</option><option>Présentiel</option><option>Distanciel</option></select></div>
+      <div><label class="text-sm font-semibold" for="p">Public</label>
+        <select id="p" x-model="pub" class="mt-1 w-full rounded-lg border border-line px-3 py-2 bg-white"><option value="">Tous</option><template x-for="p in publics"><option x-text="p"></option></template></select></div>
+    </div>
+    <p class="mt-4 text-sm text-ink/70" aria-live="polite"><span x-text="list.length"></span> formation(s)</p>
+
+    <div class="mt-4 space-y-12">
+      <template x-for="t in themes" :key="t">
+        <section x-show="byTheme(t).length">
+          <h2 class="font-display font-bold text-2xl border-b border-line pb-2" x-text="t"></h2>
+          <ul class="mt-4 grid gap-4 md:grid-cols-2">
+            <template x-for="i in byTheme(t)" :key="i.slug">
+              <li>
+                <a :href="'formation.html?slug=' + i.slug" class="block h-full rounded-xl border p-5 hover:border-cher" :class="i.phare ? 'bg-ink text-paper border-ink' : 'bg-white border-line'">
+                  <h3 class="font-display font-bold text-lg" x-text="i.titre"></h3>
+                  <p class="mt-3 text-sm" :class="i.phare ? 'text-paper/75' : 'text-ink/70'" x-text="[i.duree, i.formats.join(' / '), i.publicCourt, i.tarif].join(' · ')"></p>
+                </a>
+              </li>
+            </template>
+          </ul>
+        </section>
+      </template>
+      <div x-cloak x-show="list.length === 0" class="rounded-xl border border-dashed border-line p-8 text-center">
+        <p class="font-semibold">Aucune formation ne correspond à ces filtres.</p>
+        <button @click="reset()" class="mt-3 underline text-cher">Effacer les filtres</button>
+        <p class="mt-3 text-sm">Votre sujet n’y figure pas ? <a href="contact.html" class="underline text-cher">Décrivez-le-nous</a>.</p>
+      </div>
+    </div>
+  </div>
+  </main>
+  <footer id="site-footer" class="mt-24 bg-ink text-paper/80"></footer>
+</body>
+</html>

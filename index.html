@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formations scientifiques et techniques · Rémi RL, formation continue</title>
+  <meta name="description" content="Rémi RL, ingénieur et formateur : formations scientifiques et techniques, de l’énergie nucléaire à l’exploration de l’univers.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚛️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tw.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="admin/data-js.php"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:bg-white focus:p-2">Aller au contenu</a>
+  <header id="site-header" x-data="{open:false}" class="border-b border-line bg-paper/90 backdrop-blur sticky top-0 z-30"></header>
+  <main id="main">
+  <!-- Première section : remplacée par app.js avec le code des réglages (hero_html) -->
+  <div id="hero-slot">
+  <section x-data="{ get p() { return window.phare || null; } }" class="mx-auto max-w-6xl px-5 pt-14 pb-20 grid gap-12 lg:grid-cols-[1.1fr_.9fr] items-center">
+    <div>
+      <h1 class="font-display font-extrabold text-4xl md:text-6xl leading-[1.05] tracking-tight">Comprendre un réacteur, de l’atome au réseau électrique.</h1>
+      <p class="mt-6 text-lg max-w-xl text-ink/80">Formations conçues par un ingénieur en simulation numérique : des calculs rigoureux, des modèles que l’on manipule, des enjeux stratégiques que l’on débat.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a :href="p ? 'formation.html?slug=' + p.slug : 'catalogue.html'" class="rounded-full bg-cher text-white px-6 py-3 font-semibold hover:bg-ink">Voir la formation phare</a>
+        <a href="contact.html" class="rounded-full border-2 border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-paper">Demander un devis</a>
+      </div>
+    </div>
+    <div data-hero-exp></div>
+  </section>
+  </div>
+
+  <section class="mx-auto max-w-6xl px-5">
+    <h2 class="font-display font-bold text-3xl">Ce que vous apportez, nous le rendons mesurable</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <div class="border-t-4 border-cher pt-4"><h3 class="font-display font-bold text-xl">Rigueur d’ingénieur</h3><p class="mt-2 text-ink/75">Chaque notion est reliée à un calcul, un ordre de grandeur ou une simulation simple.</p></div>
+      <div class="border-t-4 border-cher pt-4"><h3 class="font-display font-bold text-xl">Sur mesure</h3><p class="mt-2 text-ink/75">Durée, niveau et public adaptés : intra-entreprise, école, association, conférence ouverte.</p></div>
+      <div class="border-t-4 border-cher pt-4"><h3 class="font-display font-bold text-xl">Présentiel ou distanciel</h3><p class="mt-2 text-ink/75">Même contenu, mêmes exercices, en salle ou à distance.</p></div>
+    </div>
+  </section>
+
+  <section x-data="{ get p() { const v = (f) => f && f.visible !== false; return (v(window.phare) ? window.phare : (formations.find((f) => f.phare && v(f)) || null)); } }" x-show="p" x-cloak class="mx-auto max-w-6xl px-5 mt-24">
+    <div class="rounded-3xl bg-ink text-paper p-8 md:p-12 grid gap-8 md:grid-cols-[1.3fr_1fr]">
+      <div>
+        <p class="text-glow font-semibold">Formation phare</p>
+        <h2 class="font-display font-bold text-3xl md:text-4xl mt-2" x-text="p?.titre"></h2>
+        <p class="mt-4 text-paper/80 max-w-xl" x-text="p?.resume || (p?.objectifs && p.objectifs[0]) || ''"></p>
+        <a :href="p ? 'formation.html?slug=' + p.slug : 'catalogue.html'" class="inline-block mt-6 rounded-full bg-glow text-ink px-6 py-3 font-semibold hover:bg-white">Consulter le programme</a>
+      </div>
+      <dl class="grid grid-cols-2 gap-y-4 text-sm content-start">
+        <dt class="text-paper/60">Durée</dt><dd class="font-semibold" x-text="p?.duree"></dd>
+        <dt class="text-paper/60">Format</dt><dd class="font-semibold" x-text="(p?.formats || []).join(' ou ')"></dd>
+        <dt class="text-paper/60">Public</dt><dd class="font-semibold" x-text="p?.publicCourt || p?.public"></dd>
+        <dt class="text-paper/60">Tarif</dt><dd class="font-semibold" x-text="p?.tarif"></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section x-data="{ visibles: formations.filter(f => f.visible !== false), get list() { return this.visibles.filter(f => !f.phare && f.objectifs.length).slice(0, 3); }, get nThemes() { return new Set(this.visibles.map(f => f.theme)).size; } }" class="mx-auto max-w-6xl px-5 mt-24">
+    <div class="flex items-end justify-between gap-4"><h2 class="font-display font-bold text-3xl">Un catalogue de <span x-text="visibles.length"></span> sujets</h2><a href="catalogue.html" class="font-semibold text-cher underline">Tout le catalogue</a></div>
+    <p class="mt-2 text-ink/75 max-w-2xl">De l’astronomie à la biologie, en passant par les technologies du quotidien : <span x-text="nThemes"></span> thématiques, adaptables à tous les publics.</p>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      <template x-for="f in list" :key="f.slug">
+        <a :href="'formation.html?slug=' + f.slug" class="block rounded-xl border border-line bg-white p-5 hover:border-cher">
+          <p class="text-sm text-cher font-semibold" x-text="f.theme"></p>
+          <h3 class="font-display font-bold text-lg mt-1" x-text="f.titre"></h3>
+          <p class="mt-2 text-sm text-ink/70" x-text="f.objectifs[0]"></p>
+        </a>
+      </template>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-5 mt-24">
+    <figure class="border-l-4 border-cher pl-6">
+      <blockquote class="font-display text-2xl md:text-3xl font-bold leading-snug">“I have very fond memories of my lecture at USU in June 2025, especially the warm welcome you gave me and the excellent facilities!”</blockquote>
+      <figcaption class="mt-4 text-sm text-ink/70">Remerciements d’un établissement d’accueil, USU, Indonésie, juin 2025 (citation originale en anglais)</figcaption>
+    </figure>
+    <p class="mt-10 text-ink/75">Plus de douze ans d’ingénierie chez Michelin, du calcul par éléments finis à la R&amp;D aéronautique. <a class="text-cher underline font-semibold" href="a-propos.html">Lire le parcours</a></p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 mt-24 text-center">
+    <h2 class="font-display font-extrabold text-3xl md:text-4xl">Un besoin de formation ?</h2>
+    <p class="mt-3 text-ink/75">Décrivez-le en deux minutes, vous recevez une proposition chiffrée.</p>
+    <a href="contact.html" class="inline-block mt-6 rounded-full bg-cher text-white px-8 py-3 font-semibold hover:bg-ink">Demander un devis</a>
+  </section>
+  </main>
+  <footer id="site-footer" class="mt-24 bg-ink text-paper/80"></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+    "slug": "distances-dans-l-univers-et-echelles-spatiales",
+    "titre": "Distances dans l’univers et échelles spatiales",
+    "theme": "Cosmos et origines de l’univers",
+    "duree": "1 h 30 à 3 h, modulable",
+    "formats": [
+        "Présentiel",
+        "Distanciel"
+    ],
+    "public": "Grand public, jeunes, associations, établissements scolaires",
+    "publicCourt": "Tous publics",
+    "tarif": "Sur devis",
+    "niveau": "Découverte",
+    "objectifs": [
+        "Prendre conscience des immenses distances",
+        "L’aventure humaine de la mesure"
+    ],
+    "contenu": [
+        [
+            "Système solaire, étoiles, galaxies, univers visible",
+            "Nombres et temps de parcours de la lumière"
+        ],
+        [
+            "Ératosthène et les Grecs",
+            "Copernic et Galilée",
+            "Uranus et Neptune : Le Verrier et Herschel",
+            "Télescopes spatiaux"
+        ]
+    ]
+}

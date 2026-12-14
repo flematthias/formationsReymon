@@ -1,0 +1,11 @@
+<section x-data="{ get p() { return window.phare || null; } }" class="mx-auto max-w-6xl px-5 pt-14 pb-20 grid gap-12 lg:grid-cols-[1.1fr_.9fr] items-center">
+  <div>
+    <h1 class="font-display font-extrabold text-4xl md:text-6xl leading-[1.05] tracking-tight">Comprendre un réacteur, de l’atome au réseau électrique.</h1>
+    <p class="mt-6 text-lg max-w-xl text-ink/80">Formations conçues par un ingénieur en simulation numérique : des calculs rigoureux, des modèles que l’on manipule, des enjeux stratégiques que l’on débat.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a :href="p ? 'formation.html?slug=' + p.slug : 'catalogue.html'" class="rounded-full bg-cher text-white px-6 py-3 font-semibold hover:bg-ink">Voir la formation phare</a>
+      <a href="contact.html" class="rounded-full border-2 border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-paper">Demander un devis</a>
+    </div>
+  </div>
+  <div data-hero-exp></div>
+</section>

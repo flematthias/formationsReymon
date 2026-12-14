@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiche formation · Rémi RL, formation continue</title>
+  <meta name="description" content="Objectifs, programme, prérequis, modalités et inscription.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚛️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tw.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="admin/data-js.php"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:bg-white focus:p-2">Aller au contenu</a>
+  <header id="site-header" x-data="{open:false}" class="border-b border-line bg-paper/90 backdrop-blur sticky top-0 z-30"></header>
+  <main id="main">
+  <div x-data="fiche" class="mx-auto max-w-6xl px-5 pt-10">
+    <template x-if="!f">
+      <div class="py-16"><h1 class="font-display font-extrabold text-3xl">Formation introuvable</h1><p class="mt-3">Cette formation n’existe pas ou plus. <a href="catalogue.html" class="text-cher underline">Retour au catalogue</a></p></div>
+    </template>
+    <template x-if="f">
+      <div>
+        <a href="catalogue.html" class="text-sm text-cher underline">Retour au catalogue</a>
+        <p class="mt-6 font-semibold text-cher" x-text="f.theme"></p>
+        <h1 class="font-display font-extrabold text-3xl md:text-5xl leading-tight max-w-4xl" x-text="f.titre"></h1>
+        <p x-show="f.resume" class="mt-4 text-lg max-w-3xl text-ink/80" x-text="f.resume"></p>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
+          <div class="space-y-12">
+            <section>
+              <h2 class="font-display font-bold text-2xl" x-text="(f.modules || []).length ? 'À l’issue de la formation, vous saurez' : 'Objectifs'"></h2>
+              <ul x-show="f.objectifs.length" class="mt-4 space-y-3 list-disc pl-5 max-w-2xl"><template x-for="o in f.objectifs"><li x-text="o"></li></template></ul>
+              <p x-show="!f.objectifs.length" class="mt-3 text-ink/75">Le programme détaillé est construit avec vous et joint au devis.</p>
+            </section>
+
+            <section>
+              <h2 class="font-display font-bold text-2xl">Programme</h2>
+              <div x-show="(f.modules || []).length" class="mt-4 divide-y divide-line border-y border-line">
+                <template x-for="(m, i) in (f.modules || [])" :key="i">
+                  <div>
+                    <button class="w-full flex items-start justify-between gap-4 py-4 text-left" @click="open = open === i ? -1 : i" :aria-expanded="open === i">
+                      <span><span class="block text-xs font-semibold text-cher" x-text="(m.jour ? m.jour + ' · ' : '') + m.h"></span><span class="font-display font-bold text-lg" x-text="m.t"></span></span>
+                      <span class="text-2xl leading-none text-cher" x-text="open === i ? '−' : '+'"></span>
+                    </button>
+                    <div x-cloak x-show="open === i" class="pb-5 max-w-2xl">
+                      <p class="italic text-ink/70" x-text="m.o"></p>
+                      <ul class="mt-3 list-disc pl-5 space-y-1"><template x-for="p in m.p"><li x-text="p"></li></template></ul>
+                    </div>
+                  </div>
+                </template>
+              </div>
+              <div x-show="!(f.modules || []).length && (f.contenu || []).length" class="mt-4 grid gap-6 md:grid-cols-2">
+                <template x-for="(c, i) in (f.contenu || [])" :key="i">
+                  <div class="rounded-xl bg-white border border-line p-5">
+                    <h3 class="font-display font-bold" x-text="f.objectifs[i]"></h3>
+                    <ul class="mt-2 list-disc pl-5 space-y-1 text-sm"><template x-for="x in c"><li x-text="x"></li></template></ul>
+                  </div>
+                </template>
+              </div>
+              <p x-show="!(f.modules || []).length && !(f.contenu || []).length" class="mt-3 text-ink/75">Programme en cours de finalisation, communiqué sur demande.</p>
+            </section>
+
+            <section class="grid gap-8 md:grid-cols-2">
+              <div><h2 class="font-display font-bold text-2xl">Prérequis</h2>
+                <ul class="mt-3 space-y-2 list-disc pl-5"><template x-for="p in prerequis"><li x-text="p"></li></template></ul></div>
+              <div><h2 class="font-display font-bold text-2xl">Modalités</h2>
+                <ul class="mt-3 space-y-2 list-disc pl-5"><template x-for="p in modalites"><li x-text="p"></li></template></ul>
+                <p x-show="f.ressources" class="mt-3 text-sm text-ink/70" x-text="f.ressources"></p></div>
+            </section>
+
+            <section>
+              <h2 class="font-display font-bold text-2xl">Intervenant</h2>
+              <div class="mt-4 flex gap-4 items-start max-w-2xl">
+                <div class="shrink-0 h-14 w-14 rounded-full bg-ink text-paper grid place-items-center font-display font-bold">RR</div>
+                <p>Rémi RL, ingénieur, plus de douze ans de conception et de simulation numérique chez Michelin. <a href="a-propos.html" class="text-cher underline">Voir le parcours</a></p>
+              </div>
+            </section>
+          </div>
+
+          <aside class="lg:sticky lg:top-24 self-start rounded-2xl bg-ink text-paper p-6 h-fit">
+            <h2 class="font-display font-bold text-xl">Informations pratiques</h2>
+            <dl class="mt-4 space-y-3 text-sm">
+              <div><dt class="text-paper/60">Durée</dt><dd class="font-semibold" x-text="f.duree"></dd></div>
+              <div><dt class="text-paper/60">Format</dt><dd class="font-semibold" x-text="f.formats.join(' ou ')"></dd></div>
+              <div><dt class="text-paper/60">Public</dt><dd class="font-semibold" x-text="f.public"></dd></div>
+              <div><dt class="text-paper/60">Dates</dt><dd class="font-semibold">Sur demande, en intra-entreprise ou en session ouverte</dd></div>
+              <div><dt class="text-paper/60">Tarif</dt><dd class="font-semibold" x-text="f.tarif"></dd></div>
+            </dl>
+            <a :href="'contact.html?formation=' + f.slug" class="mt-6 block text-center rounded-full bg-glow text-ink px-5 py-3 font-semibold hover:bg-white">S’inscrire ou demander un devis</a>
+          </aside>
+        </div>
+      </div>
+    </template>
+  </div>
+  </main>
+  <footer id="site-footer" class="mt-24 bg-ink text-paper/80"></footer>
+</body>
+</html>

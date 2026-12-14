@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>À propos · Rémi RL, formation continue</title>
+  <meta name="description" content="Parcours, approche pédagogique et références de Rémi RL, ingénieur et formateur.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚛️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tw.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="admin/data-js.php"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:bg-white focus:p-2">Aller au contenu</a>
+  <header id="site-header" x-data="{open:false}" class="border-b border-line bg-paper/90 backdrop-blur sticky top-0 z-30"></header>
+  <main id="main">
+  <div class="mx-auto max-w-4xl px-5 pt-12">
+    <h1 class="font-display font-extrabold text-4xl md:text-5xl">Un ingénieur qui aime expliquer</h1>
+    <p class="mt-5 text-lg text-ink/80 max-w-2xl">Après plus de douze ans à simuler le comportement de structures complexes, je transmets la même exigence : comprendre un système en le calculant, pas seulement en le décrivant.</p>
+
+    <h2 class="font-display font-bold text-2xl mt-14">Parcours</h2>
+    <ol class="mt-6 border-l-2 border-line ml-2 space-y-8">
+      <li class="pl-6 relative"><span class="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full bg-cher"></span><p class="text-sm font-semibold text-cher">Depuis 2023</p><h3 class="font-display font-bold text-lg">Formateur en formation continue</h3><p class="text-ink/75 max-w-xl">Conception et animation de formations scientifiques et techniques, de l’énergie nucléaire à l’exploration de l’univers.</p></li>
+      <li class="pl-6 relative"><span class="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full bg-cher"></span><p class="text-sm font-semibold text-cher">2021 – 2023</p><h3 class="font-display font-bold text-lg">Ingénieur recherche et développement, Michelin Aircraft Tyre</h3><p class="text-ink/75 max-w-xl">Simulation numérique et documentation technique pour le pneu aéronautique, Clermont-Ferrand.</p></li>
+      <li class="pl-6 relative"><span class="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full bg-cher"></span><p class="text-sm font-semibold text-cher">2010 – 2021</p><h3 class="font-display font-bold text-lg">Concepteur produits, Michelin</h3><p class="text-ink/75 max-w-xl">Conception de pneus de voiture, recherche avancée, calculs par éléments finis, science informatique et planification des tests.</p></li>
+    </ol>
+
+    <!-- À compléter : certifications. Décommentez et renseignez.
+    <h2 class="font-display font-bold text-2xl mt-14">Certifications</h2>
+    <ul class="mt-4 list-disc pl-5 space-y-1"><li>Intitulé de la certification, organisme, année</li></ul> -->
+
+    <h2 class="font-display font-bold text-2xl mt-14">Approche pédagogique</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+      <div class="border-t-4 border-cher pt-4"><h3 class="font-display font-bold">Du simple au quantitatif</h3><p class="mt-2 text-sm text-ink/75">On part d’un phénomène, on en tire un ordre de grandeur, puis un modèle que l’on teste.</p></div>
+      <div class="border-t-4 border-cher pt-4"><h3 class="font-display font-bold">Manipuler plutôt que subir</h3><p class="mt-2 text-sm text-ink/75">Simulations simplifiées et études de cas pour voir un modèle réagir.</p></div>
+      <div class="border-t-4 border-cher pt-4"><h3 class="font-display font-bold">Relier technique et décision</h3><p class="mt-2 text-sm text-ink/75">Chaque formation aboutit à des enjeux concrets : industriels, énergétiques, stratégiques.</p></div>
+    </div>
+
+    <h2 class="font-display font-bold text-2xl mt-14">Références</h2>
+    <figure class="mt-6 rounded-2xl bg-white border border-line p-6">
+      <blockquote class="text-lg">“I have very fond memories of my lecture at USU in June 2025, especially the warm welcome you gave me and the excellent facilities!”</blockquote>
+      <figcaption class="mt-3 text-sm text-ink/70">USU, Indonésie, juin 2025. Conférence donnée à l’invitation de l’établissement.</figcaption>
+    </figure>
+
+    <div class="mt-14 flex flex-wrap gap-3">
+      <a href="catalogue.html" class="rounded-full border-2 border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-paper">Voir le catalogue</a>
+      <a href="contact.html" class="rounded-full bg-cher text-white px-6 py-3 font-semibold hover:bg-ink">Demander un devis</a>
+    </div>
+  </div>
+  </main>
+  <footer id="site-footer" class="mt-24 bg-ink text-paper/80"></footer>
+</body>
+</html>

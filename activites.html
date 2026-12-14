@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activités et expériences · Rémi RL, formation continue</title>
+  <meta name="description" content="Expériences interactives associées aux formations : manipulatez un modèle, puis découvrez la formation qui l'approfondit.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚛️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tw.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="admin/data-js.php"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:bg-white focus:p-2">Aller au contenu</a>
+  <header id="site-header" x-data="{open:false}" class="border-b border-line bg-paper/90 backdrop-blur sticky top-0 z-30"></header>
+  <main id="main">
+  <div x-data="acts" :class="{'pseudo-fs': pseudo}" class="relative mx-auto max-w-6xl px-5 pt-12 pb-20">
+    <div class="flex items-start justify-between gap-4">
+      <h1 class="font-display font-extrabold text-4xl md:text-5xl">Activités et expériences</h1>
+      <button type="button" @click="toggleFs($root)" class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink/70 hover:text-ink hover:border-ink/40" :aria-label="fs ? 'Quitter le plein écran' : 'Agrandir la page des activités en plein écran'">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        <span x-text="fs ? 'Quitter' : 'Plein écran'"></span>
+      </button>
+    </div>
+    <p class="fs-hide mt-3 max-w-2xl text-ink/75">Des expériences interactives à manipuler librement, chacune associée à une formation. Essayez, puis allez plus loin avec la formation correspondante.</p>
+
+    <div class="fs-hide mt-8 rounded-xl bg-white border border-line p-4">
+      <label class="text-sm font-semibold" for="q">Rechercher une activité</label>
+      <input id="q" x-model="q" type="search" placeholder="Titre, sous-titre ou nom de la formation…" class="mt-1 w-full rounded-lg border border-line px-3 py-2">
+    </div>
+    <p class="fs-hide mt-4 text-sm text-ink/70" aria-live="polite"><span x-text="items.length"></span> expérience(s)</p>
+
+    <div x-cloak x-show="fs && items.length > 1" class="mt-4 flex items-center gap-3 text-sm">
+      <button @click="cur = (cur - 1 + items.length) % items.length" class="rounded-full border border-line bg-white px-4 py-1.5">← Précédente</button>
+      <span x-text="(cur + 1) + ' / ' + items.length"></span>
+      <button @click="cur = (cur + 1) % items.length" class="rounded-full border border-line bg-white px-4 py-1.5">Suivante →</button>
+    </div>
+
+    <div class="acts-grid mt-6 grid gap-x-8 gap-y-14 md:grid-cols-2">
+      <template x-for="(e, i) in shown" :key="e.slug + '-' + i">
+        <article class="border-t-2 border-line pt-8">
+          <a :href="'formation.html?slug=' + e.slug" class="text-sm font-semibold text-cher hover:underline underline-offset-4" x-text="e.ftitre"></a>
+          <h2 class="font-display font-bold text-2xl md:text-3xl mt-1" x-text="e.titre"></h2>
+          <p class="mt-2 text-ink/75 max-w-2xl" x-text="e.sousTitre"></p>
+          <div class="mt-6" x-html="e.html"></div>
+          <div class="mt-6">
+            <a x-show="e.visible" :href="'formation.html?slug=' + e.slug" class="inline-block rounded-full bg-ink text-paper px-6 py-3 font-semibold hover:bg-cher">Voir la formation associée</a>
+            <span x-cloak x-show="!e.visible" class="inline-block rounded-full border-2 border-line text-ink/50 px-6 py-3 font-semibold cursor-not-allowed">Formation pas encore ouverte</span>
+          </div>
+        </article>
+      </template>
+      <p x-show="items.length === 0" class="text-ink/70">Aucune expérience ne correspond à votre recherche.</p>
+    </div>
+  </div>
+  </main>
+  <footer id="site-footer" class="mt-24 bg-ink text-paper/80"></footer>
+</body>
+</html>

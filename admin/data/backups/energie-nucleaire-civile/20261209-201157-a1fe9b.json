@@ -1,0 +1,126 @@
+{
+    "slug": "energie-nucleaire-civile",
+    "phare": true,
+    "visible": true,
+    "titre": "Énergie nucléaire civile : de la physique des réacteurs aux enjeux stratégiques",
+    "theme": "Énergie nucléaire",
+    "duree": "2 jours (15 h) + conférence publique de 2 h",
+    "formats": [
+        "Présentiel",
+        "Distanciel"
+    ],
+    "public": "Étudiants en ingénierie, enseignants-chercheurs, cadres de la politique énergétique, planificateurs stratégiques, professionnels de l’industrie",
+    "publicCourt": "Ingénieurs, décideurs, enseignants-chercheurs",
+    "tarif": "Sur devis",
+    "niveau": "Intensif",
+    "resume": "De la fission à l’échelle atomique jusqu’au mix électrique national : un cadre d’ingénierie unique pour analyser un réacteur, son combustible et sa place dans le système énergétique....",
+    "objectifs": [
+        "Expliquer les mécanismes de la fission et les modèles nucléaires, et calculer les sections efficaces dépendantes de l’énergie.",
+        "Analyser la cinétique d’un réacteur sur trois échelles de temps (secondes, heures et jours, mois et années).",
+        "Évaluer le comportement thermohydraulique d’un réacteur à eau sous pression et quantifier les contraintes sur le combustible et les structures.",
+        "Quantifier la dynamique du cycle du combustible, le taux d’épuisement et la gestion de la radiotoxicité.",
+        "Comparer les architectures de réacteurs : REP, REB, neutrons rapides sodium et plomb, CANDU, filière thorium.",
+        "Situer la production nucléaire dans un mix électrique national et mesurer ses implications pour la chaîne d’approvisionnement."
+    ],
+    "modules": [
+        {
+            "h": "2 h",
+            "t": "Conférence publique : l’énergie nucléaire civile au XXIe siècle",
+            "o": "Sensibiliser aux principes et aux grands enjeux, ouvert à tous.",
+            "p": [
+                "Historique et principes de la puissance nucléaire",
+                "Densité énergétique du noyau face aux réactifs chimiques",
+                "Place du nucléaire dans la décarbonation du mix électrique",
+                "Défis d’ingénierie et souveraineté industrielle"
+            ],
+            "jour": "Ouverture"
+        },
+        {
+            "h": "3 h",
+            "t": "Module 1 · Physique nucléaire et physique des neutrons",
+            "o": "Caractériser la structure du noyau et modéliser les interactions neutrons-matière.",
+            "p": [
+                "Goutte liquide, énergie de liaison, formule de Weizsäcker, barrière de fission",
+                "Sections efficaces : domaines rapide, de résonance et thermique",
+                "Modération : perte d’énergie par collision, pouvoir ralentisseur (H, D, C, U238)",
+                "Facteur de multiplication k-eff, formules à 4 et 6 facteurs"
+            ],
+            "jour": "Jour 1"
+        },
+        {
+            "h": "4 h 30",
+            "t": "Module 2 · Dynamique du cœur, cinétique et pilotage",
+            "o": "Calculer les transitoires de puissance sur les trois échelles de temps.",
+            "p": [
+                "Secondes : neutrons retardés (β ≈ 0,7 %), temps de génération, réactivité en dollars, seuil critique prompt",
+                "Heures et jours : chaîne iode 135 → xénon 135, pic xénon après arrêt, suivi de charge, oscillations spatiales",
+                "Mois et années : coefficients modérateur et Doppler, bore soluble et barres de commande"
+            ],
+            "jour": "Jour 1"
+        },
+        {
+            "h": "2 h 30",
+            "t": "Module 3 · Thermohydraulique et contraintes mécaniques",
+            "o": "Évaluer les transferts de chaleur d’un REP et quantifier les contraintes sur les structures.",
+            "p": [
+                "Profil de température dans la pastille UO₂ et la gaine en Zircaloy",
+                "Dilatation, fluage sous flux, fatigue thermique",
+                "Circuit primaire à 155 bar, générateurs de vapeur",
+                "Crise d’ébullition (DNB) et marges de sécurité"
+            ],
+            "jour": "Jour 2"
+        },
+        {
+            "h": "2 h",
+            "t": "Module 4 · Combustible, cycle long terme et radiotoxicité",
+            "o": "Quantifier la transformation de la matière nucléaire et évaluer les options de gestion.",
+            "p": [
+                "Consommation de l’U235, capture fertile de l’U238, isotopes du plutonium",
+                "Taux d’épuisement en MWj/t, produits de fission et poisons",
+                "Radiotoxicité, stockage géologique, retraitement et recyclage"
+            ],
+            "jour": "Jour 2"
+        },
+        {
+            "h": "1 h 30",
+            "t": "Module 5 · Architectures de réacteurs et cycles avancés",
+            "o": "Comparer les choix de conception et évaluer les cycles alternatifs.",
+            "p": [
+                "REP et REB, eau lourde et CANDU",
+                "Neutrons rapides : sodium, plomb, surgénération",
+                "Cycle du thorium et sels fondus"
+            ],
+            "jour": "Jour 2"
+        },
+        {
+            "h": "1 h 30",
+            "t": "Module 6 · Système électrique, chaîne d’approvisionnement et stratégie",
+            "o": "Analyser l’intégration au réseau et les contraintes industrielles nationales.",
+            "p": [
+                "Souplesse d’exploitation, suivi de charge, complémentarité avec les renouvelables",
+                "LCOE, LCOH, emprise au sol, intensité matérielle, empreinte carbone",
+                "Supply chain, compétences critiques, souveraineté industrielle"
+            ],
+            "jour": "Jour 2"
+        }
+    ],
+    "experiences": [
+        {
+            "titre": "Faites Varier le coeur du réacteur",
+            "sousTitre": "Evolution de la puissance, échelle logarythmique",
+            "html": "<div x-data=\"({\r\n  rho: 0.3,\r\n  get r() { return Number(this.rho); },\r\n  get w() {\r\n    const r = this.r;\r\n    const f = (w) => 0.01538 * w + w / (w + 0.08) - r;\r\n    let a = -0.0799, b = 2000;\r\n    for (let i = 0; i < 60; i++) { const m = (a + b) / 2; f(m) > 0 ? (b = m) : (a = m); }\r\n    return (a + b) / 2;\r\n  },\r\n  get path() {\r\n    const w = this.w; let d = '';\r\n    for (let i = 0; i <= 80; i++) {\r\n      const t = i * 0.25, l = Math.max(-2, Math.min(4, (w * t) / Math.LN10));\r\n      d += (i ? 'L' : 'M') + (i * 4) + ' ' + (160 - ((l + 2) / 6) * 160).toFixed(1);\r\n    }\r\n    return d;\r\n  },\r\n  get msg() {\r\n    const r = this.r, T = Math.abs(1 / this.w);\r\n    if (r >= 1) return 'Critique prompt : les neutrons retardés ne comptent plus, la puissance explose en quelques millisecondes.';\r\n    if (Math.abs(r) < 0.005) return 'Critique : la puissance reste stable.';\r\n    if (r < 0) return 'Sous-critique : la puissance décroît, freinée par les neutrons retardés.';\r\n    return 'Surcritique, mais pilotable : période de ' + (T > 100 ? 'plus de 100' : T.toFixed(1)) + ' s grâce aux neutrons retardés (β ≈ 0,7 %).';\r\n  },\r\n})\" class=\"rounded-2xl bg-ink text-paper p-5 md:p-6 shadow-xl\">\r\n  <p class=\"font-display font-bold text-lg\">Faites varier la réactivité du cœur</p>\r\n  <p class=\"text-sm text-paper/70 mt-1\">Évolution de la puissance, échelle logarithmique, sur 20 secondes.</p>\r\n  <svg viewBox=\"0 0 320 160\" class=\"mt-4 w-full\" role=\"img\" :aria-label=\"'Puissance du réacteur pour une réactivité de ' + r.toFixed(2) + ' dollar'\">\r\n    <line x1=\"0\" x2=\"320\" y1=\"0\" y2=\"0\" stroke=\"#ffffff\" stroke-opacity=\".12\"/><line x1=\"0\" x2=\"320\" y1=\"40\" y2=\"40\" stroke=\"#ffffff\" stroke-opacity=\".12\"/><line x1=\"0\" x2=\"320\" y1=\"80\" y2=\"80\" stroke=\"#ffffff\" stroke-opacity=\".12\"/><line x1=\"0\" x2=\"320\" y1=\"120\" y2=\"120\" stroke=\"#ffffff\" stroke-opacity=\".12\"/><line x1=\"0\" x2=\"320\" y1=\"160\" y2=\"160\" stroke=\"#ffffff\" stroke-opacity=\".12\"/>\r\n    <path :d=\"path\" fill=\"none\" :stroke=\"r >= 1 ? '#FF8A4C' : '#5CC8FF'\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\r\n  </svg>\r\n  <div class=\"flex justify-between text-xs text-paper/60 mt-1\"><span>0 s</span><span>10 s</span><span>20 s</span></div>\r\n  <label class=\"block mt-5 text-sm font-semibold\">Réactivité : <span x-text=\"(r>0?'+':'') + r.toFixed(2)\"></span> $\r\n    <input type=\"range\" min=\"-1\" max=\"1.1\" step=\"0.01\" x-model.number=\"rho\" class=\"mt-2 w-full accent-[#5CC8FF]\">\r\n  </label>\r\n  <p class=\"mt-3 text-sm min-h-[3.5rem]\" :class=\"r >= 1 ? 'text-[#FF8A4C] font-semibold' : 'text-paper/85'\" x-text=\"msg\"></p>\r\n</div>"
+        }
+    ],
+    "prerequis": [
+        "Aucun pour la conférence publique.",
+        "Pour le stage : bases de physique et de mathématiques niveau licence scientifique ou école d’ingénieurs. Les modules 4 à 6 restent accessibles aux profils non spécialistes."
+    ],
+    "modalites": [
+        "Cours interactifs appuyés par des modèles physiques",
+        "Études de cas : bilans neutroniques, transitoires xénon, bilans thermiques",
+        "Simulations de la cinétique du cœur et des rétroactions",
+        "Débats guidés sur le mix électrique et les filières",
+        "Évaluation formative : quiz quotidiens et étude de cas de synthèse (1 h)"
+    ],
+    "ressources": "Support de cours complet, guide de référence rapide des formules clés, sélection bibliographique (MIT OpenCourseWare, AIEA, AEN)."
+}
